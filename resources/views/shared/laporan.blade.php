@@ -21,10 +21,10 @@
     <div class="col-xl-7">
         @forelse ($laporan as $l)
             <div class="card mb-2"><div class="card-body">
-                <div class="d-flex justify-content-between gap-2"><h3 class="mb-1">{{ $l->judul_laporan }}</h3><div><x-status-badge :status="$l->status_laporan" /></div></div>
+                <div class="d-flex flex-wrap justify-content-between align-items-start gap-2"><h3 class="mb-1 text-break">{{ $l->judul_laporan }}</h3><div><x-status-badge :status="$l->status_laporan" /></div></div>
                 <div class="small-caption text-muted">{{ $l->created_at->translatedFormat('d M Y') }}</div>
-                <p class="mb-2">{{ $l->isi_laporan }}</p>
-                @if ($l->tanggapan_admin) <div class="bg-surface rounded p-2"><strong>Tanggapan admin:</strong> {{ $l->tanggapan_admin }}</div> @endif
+                <p class="mb-2 text-break">{{ $l->isi_laporan }}</p>
+                @if ($l->tanggapan_admin) <div class="bg-surface rounded p-2 text-break"><strong>Tanggapan admin:</strong> {{ $l->tanggapan_admin }}</div> @endif
             </div></div>
         @empty
             <p class="text-muted">Anda belum pernah membuat laporan.</p>

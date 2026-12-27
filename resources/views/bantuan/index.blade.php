@@ -26,21 +26,24 @@ $faq = [
     ]],
 ];
 @endphp
-<div class="container py-4">
-    <h1 class="display-6 fw-bold">Halo, apa yang bisa kami bantu?</h1>
-    <form class="d-flex gap-2 gk-search my-3" role="search">
-        <input class="form-control" id="faqSearch" type="search" placeholder="Ketik kata kunci, mis. saldo" aria-label="Cari di pusat bantuan">
-        <button class="btn btn-primary" type="submit">Cari</button>
-    </form>
-    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3 my-4">
+<div class="container py-5">
+    <div class="text-center mx-auto mb-5" style="max-width:600px">
+        <h1 class="display-6 fw-bold mb-2">Halo, apa yang bisa kami bantu?</h1>
+        <p class="text-muted mb-4">Cari jawaban cepat seputar penyewaan, pembayaran, pengelolaan kos, dan laporan.</p>
+        <form class="d-flex gap-2 mx-auto" style="max-width:480px" role="search">
+            <input class="form-control" id="faqSearch" type="search" placeholder="Ketik kata kunci, mis. saldo" aria-label="Cari di pusat bantuan">
+            <button class="btn btn-primary px-4 flex-shrink-0" type="submit">Cari</button>
+        </form>
+    </div>
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3 mb-5">
         @foreach ($faq as $slug => [$judul, $ringkas])
-            <div class="col"><a class="gk-tile" href="#faq-{{ $slug }}"><h2 class="h5">{{ $judul }}</h2><span class="text-muted">{{ $ringkas }}</span></a></div>
+            <div class="col"><a class="gk-tile" href="#faq-{{ $slug }}"><h2 class="h6 mb-1">{{ $judul }}</h2><span class="text-muted small">{{ $ringkas }}</span></a></div>
         @endforeach
     </div>
-    <div id="faq" class="gk-article mx-auto pt-3">
+    <div id="faq" class="gk-article mx-auto">
         @foreach ($faq as $slug => [$judul, , $daftar])
             <section class="mb-4" id="faq-{{ $slug }}" data-faq-group style="scroll-margin-top:90px">
-                <h2 class="h4">{{ $judul }}</h2>
+                <h2 class="h5 mb-3">{{ $judul }}</h2>
                 <div class="accordion">
                     @foreach ($daftar as $i => [$tanya, $jawab])
                         <div class="accordion-item" data-faq>
@@ -51,7 +54,7 @@ $faq = [
                 </div>
             </section>
         @endforeach
-        <p id="faqEmpty" class="text-muted d-none" role="status">Tidak ada jawaban yang cocok. Masuk lalu kirim laporan ke admin.</p>
+        <p id="faqEmpty" class="gk-empty text-center p-4 text-muted d-none" role="status">Tidak ada jawaban yang cocok. Masuk lalu kirim laporan ke admin.</p>
     </div>
 </div>
 @endsection

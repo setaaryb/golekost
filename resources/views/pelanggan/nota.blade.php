@@ -1,15 +1,18 @@
 @extends('layouts.dashboard')
 @section('title', 'Nota transaksi')
 @section('actions')
-    <button class="btn btn-ghost" onclick="window.print()">Cetak</button>
-    @if (in_array($transaksi->status_pesanan, ['diterima', 'selesai']) && ! $sudahDiulas)
-        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalUlasan">Beri ulasan</button>
-    @endif
+    <div class="d-flex flex-wrap gap-2">
+        <button class="btn btn-ghost" onclick="window.print()">Cetak</button>
+        @if (in_array($transaksi->status_pesanan, ['diterima', 'selesai']) && ! $sudahDiulas)
+            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalUlasan">Beri ulasan</button>
+        @endif
+    </div>
 @endsection
 
 @section('content')
-<div class="card" style="max-width:640px"><div class="card-body p-4">
-    <div class="d-flex justify-content-between mb-3"><span class="gk-brand">GoleKost</span><strong>{{ $transaksi->kode_nota }}</strong></div>
+<div class="card" style="max-width:640px"><div class="card-body p-3 p-sm-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3"><span class="gk-brand">GoleKost</span><strong class="text-break">{{ $transaksi->kode_nota }}</strong></div>
+    <div class="table-responsive border-0 shadow-none">
     <table class="table mb-0"><tbody>
         @foreach ([
             'Tanggal transaksi' => $transaksi->created_at->translatedFormat('d M Y H:i'),
@@ -21,12 +24,13 @@
             'Metode' => strtoupper($transaksi->metode_pembayaran),
             'Referensi gateway' => $transaksi->payment_gateway_ref,
         ] as $label => $isi)
-            <tr><th class="text-muted fw-normal">{{ $label }}</th><td>{{ $isi }}</td></tr>
+            <tr><th class="text-muted fw-normal">{{ $label }}</th><td class="text-break">{{ $isi }}</td></tr>
         @endforeach
         <tr><th class="text-muted fw-normal">Pembayaran</th><td><x-status-badge :status="$transaksi->status_pembayaran" /></td></tr>
         <tr><th class="text-muted fw-normal">Pesanan</th><td><x-status-badge :status="$transaksi->status_pesanan" /></td></tr>
         <tr><th>Total</th><td class="fw-bold fs-5">@rupiah($transaksi->total_harga)</td></tr>
     </tbody></table>
+    </div>
 </div></div>
 
 <div class="modal fade" id="modalUlasan" tabindex="-1" aria-labelledby="judulUlasan" aria-hidden="true">

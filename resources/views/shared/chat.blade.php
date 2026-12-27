@@ -26,20 +26,20 @@
     </div>
     <div class="col-md-8 d-flex flex-column">
         @if ($lawan)
-            <div class="border-bottom p-3"><strong>{{ $lawan->nama_lengkap }}</strong><div class="small-caption text-muted">{{ $kos->nama_kos ?? 'Percakapan umum' }}</div></div>
+            <div class="border-bottom p-3"><strong class="text-break">{{ $lawan->nama_lengkap }}</strong><div class="small-caption text-muted text-truncate">{{ $kos->nama_kos ?? 'Percakapan umum' }}</div></div>
             <div class="gk-thread p-3 d-flex flex-column gap-2">
                 @forelse ($pesan as $c)
                     @php $saya = $c->id_pengirim === auth()->user()->id_user; @endphp
                     <div class="gk-bubble {{ $saya ? 'mine align-self-end' : 'align-self-start' }}">{{ $c->pesan }}<div class="small-caption text-muted text-end">{{ $c->created_at->format('d/m H:i') }}@if($saya) · {{ $c->is_read ? 'Dibaca' : 'Terkirim' }}@endif</div></div>
                 @empty
-                    <div class="text-muted m-auto">Mulai dengan menanyakan ketersediaan kamar.</div>
+                    <div class="text-muted m-auto text-center">Mulai dengan menanyakan ketersediaan kamar.</div>
                 @endforelse
             </div>
-            <form class="border-top p-3" action="{{ route('chat.store') }}" method="POST" data-once>
+            <form class="border-top p-2 p-sm-3" action="{{ route('chat.store') }}" method="POST" data-once>
                 @csrf
                 <input type="hidden" name="id_penerima" value="{{ $lawan->id_user }}">
                 <input type="hidden" name="id_kos" value="{{ $kos->id_kos ?? '' }}">
-                <div class="d-flex gap-2"><input class="form-control @error('pesan') is-invalid @enderror" name="pesan" value="{{ old('pesan') }}" maxlength="1000" placeholder="Tulis pesan…" aria-label="Pesan" required><button class="btn btn-primary" type="submit">Kirim</button></div>
+                <div class="d-flex gap-2"><input class="form-control @error('pesan') is-invalid @enderror" name="pesan" value="{{ old('pesan') }}" maxlength="1000" placeholder="Tulis pesan…" aria-label="Pesan" required><button class="btn btn-primary flex-shrink-0" type="submit">Kirim</button></div>
                 @error('pesan')<div class="invalid-feedback d-block">{{ $message }}</div>@enderror
             </form>
         @else
