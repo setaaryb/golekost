@@ -1,19 +1,46 @@
 @extends('layouts.app')
 
 @section('content')
-<section class="gk-hero py-4 py-lg-5 mb-4 mb-lg-5">
-    <div class="container py-lg-3">
-        <h1 class="mb-2 mb-lg-3" style="max-width:18ch">Cari kos yang pas, sewa tanpa bolak-balik.</h1>
-        <p class="text-muted fs-6 mb-4" style="max-width:58ch">Bandingkan harga dan fasilitas, tanya pemiliknya, lalu bayar dan simpan notanya di satu tempat.</p>
-        <form class="gk-hero-search p-2 p-md-3 d-flex flex-column flex-md-row gap-2" action="{{ route('katalog.index') }}" method="GET" role="search">
-            <input class="form-control border-0 bg-surface" type="search" name="q" placeholder="Mau tinggal di daerah mana?" aria-label="Area atau nama kos">
-            <input class="form-control border-0 bg-surface gk-hero-price" type="number" name="harga_max" min="0" step="50000" placeholder="Harga maksimal per bulan" aria-label="Harga maksimal">
-            <button class="btn btn-primary px-4 flex-shrink-0" type="submit">Cari kos</button>
+<section class="gk-hero d-flex align-items-center justify-content-center text-center">
+    <div class="gk-hero-overlay" aria-hidden="true"></div>
+    <div class="container position-relative gk-hero-content px-3">
+        <h1 class="gk-hero-title mb-3">Temukan Kost Impianmu</h1>
+        <p class="gk-hero-subtitle mx-auto mb-4 mb-md-5">Ribuan pilihan kost berkualitas dengan harga terjangkau di seluruh Indonesia</p>
+        <form class="gk-hero-search mx-auto" action="{{ route('katalog.index') }}" method="GET" role="search">
+            <input class="gk-hero-search-input" type="search" name="q" placeholder="Cari nama properti / alamat / daerah" aria-label="Cari nama properti, alamat, atau daerah">
+            <button class="gk-hero-search-btn" type="submit" aria-label="Cari kost">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2.4"/>
+                    <path d="m20 20-3.8-3.8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+                </svg>
+            </button>
         </form>
     </div>
 </section>
 
 <div class="container">
+    <section class="py-5" aria-labelledby="judulBaru">
+        <div class="gk-section-heading text-center mb-4 mb-lg-5">
+            <h2 id="judulBaru" class="gk-section-title mb-2">Rekomendasi Kost Untukmu</h2>
+            <span class="gk-section-underline" aria-hidden="true"></span>
+        </div>
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3">
+            @forelse ($terbaru as $kos)
+                <div class="col"><x-listing-card :kos="$kos" /></div>
+            @empty
+                <div class="col-12">
+                    <div class="gk-empty text-center py-5 px-3">
+                        <h3 class="mb-1">Belum ada kos yang tayang</h3>
+                        <p class="text-muted mb-0">Listing kos yang telah disetujui admin akan muncul di sini.</p>
+                    </div>
+                </div>
+            @endforelse
+        </div>
+        <div class="text-center mt-4">
+            <a class="btn btn-outline-primary px-4" href="{{ route('katalog.index') }}">Lihat semua kos →</a>
+        </div>
+    </section>
+
     <section class="mb-4 mb-lg-5" aria-labelledby="judulInfo">
         <div class="d-flex justify-content-between align-items-center mb-3">
             <div>
@@ -40,25 +67,6 @@
                     <p class="mb-0 text-body-secondary">{{ $teks }}</p>
                 </div>
             @endforeach
-        </div>
-    </section>
-
-    <section class="mb-4 mb-lg-5" aria-labelledby="judulBaru">
-        <div class="d-flex justify-content-between align-items-end mb-3">
-            <div><h2 id="judulBaru" class="mb-0">Kos terbaru</h2><div class="text-muted small">Sudah disetujui admin</div></div>
-            <a class="fw-bold small" href="{{ route('katalog.index') }}">Lihat semua →</a>
-        </div>
-        <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3">
-            @forelse ($terbaru as $kos)
-                <div class="col"><x-listing-card :kos="$kos" /></div>
-            @empty
-                <div class="col-12">
-                    <div class="gk-empty text-center py-5 px-3">
-                        <h3 class="mb-1">Belum ada kos yang tayang</h3>
-                        <p class="text-muted mb-0">Listing kos yang telah disetujui admin akan muncul di sini.</p>
-                    </div>
-                </div>
-            @endforelse
         </div>
     </section>
 

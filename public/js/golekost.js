@@ -84,4 +84,40 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const thread = document.querySelector('.gk-thread');
   if (thread) thread.scrollTop = thread.scrollHeight;
+
+  // Tampilkan navbar utama saat beranda sudah di-scroll melewati area hero
+  const scrollNav = document.querySelector('[data-scroll-nav]');
+  if (scrollNav) {
+    const hero = document.querySelector('.gk-hero');
+    const toggleScrollNav = () => {
+      const threshold = hero ? Math.max(120, hero.offsetHeight - 100) : 120;
+      scrollNav.classList.toggle('is-visible', window.scrollY > threshold);
+    };
+    window.addEventListener('scroll', toggleScrollNav, { passive: true });
+    window.addEventListener('resize', toggleScrollNav, { passive: true });
+    toggleScrollNav();
+  }
+
+  // Toggle kolom pencarian dari tombol search lingkaran di layar mobile
+  $$('[data-search-toggle]').forEach(btn => {
+    const target = document.getElementById(btn.dataset.searchToggle);
+    if (!target) return;
+    const setOpen = open => {
+      target.classList.toggle('is-open', open);
+      btn.setAttribute('aria-expanded', String(open));
+      if (open) {
+        const input = target.querySelector('input[type="search"]');
+        if (input) setTimeout(() => input.focus(), 40);
+      }
+    };
+    btn.addEventListener('click', () => setOpen(!target.classList.contains('is-open')));
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && target.classList.contains('is-open')) setOpen(false);
+    });
+    document.addEventListener('click', e => {
+      if (target.classList.contains('is-open') && !target.contains(e.target) && !btn.contains(e.target)) {
+        setOpen(false);
+      }
+    });
+  });
 });
