@@ -45,7 +45,7 @@
         <div class="d-flex justify-content-between align-items-center mb-3">
             <div>
                 <h2 id="judulInfo" class="mb-0">Sebelum menyewa</h2>
-                <div class="text-muted small">Tips singkat agar transaksi sewa makin aman</div>
+                <div class="text-muted small">Tips agar transaksi sewa makin aman</div>
             </div>
             <div class="d-flex gap-2">
                 <button class="btn btn-ghost btn-icon" data-scroll="strip" data-dir="-1" aria-label="Geser ke kiri">←</button>
